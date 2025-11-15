@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Ver productos'">Ver productos</title>
+    <link rel="stylesheet" th:href="@{/css/ver-productos.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/base.css}" />
+</head>
+<body>
+    <div th:replace="fragments/banner :: banner"></div>
+    <div id="container" class="container">
+        <div id="title" class="title-container">
+            <h1>Productos disponibles</h1>
+        </div>
+        <div id="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Producto(s)</th>
+                        <th>Región</th>
+                        <th>Comuna</th>
+                        <th>Fotos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="producto : ${productos}">
+                        <td th:text="${producto.tipo}">Tipo</td>
+                        <td th:text="${producto.descripcion}">Descripción</td>
+                        <td th:text="${producto.comunaId}">Comuna</td>
+                        <td>
+                            <img th:each="foto : ${producto.fotos}" th:src="@{/uploads/small/{foto.nombreArchivo}(foto=${foto})}" class="picture" alt="image">
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="pagination">
+            <button id="previous" th:disabled="${!hasPrevious == false}">Anterior</button>
+            <button id="next" th:disabled="${!hasNext == false}">Siguiente</button>
+        </div>
+    </div>
+    <script th:src="@{/js/ver-productos.js}"></script>
+</body>
+</html>

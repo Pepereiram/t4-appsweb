@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Fotos</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/fotos.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/base.css}" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <style>
+        .thumbnail { width: 120px; height: 120px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div th:replace="~{fragments/banner :: banner}"></div>
+    <div id="container" class="container">
+        <div id="title" class="title-container">
+            <h1>Pedidos realizados</h1>
+        </div>
+        <div id="table-container">
+            <table  class="table">
+                <thead>
+                    <tr>
+                        <th>Imagen</th>
+                        <th>Comentarios</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="foto : ${fotos}">
+                        <td>
+                            <a th:href="@{/uploads/medium/{filename}(filename=${foto.nombreArchivo})}" target="_blank">
+                                <img th:src="@{/uploads/small/{filename}.jpg(filename=${foto.nombreArchivo})}" alt="Foto" class="thumbnail"/>
+                            </a>
+                        </td>
+                        <!-- Ahora obtendremos desde la tabla Comentarios la cantidad de comentarios de esta imagen -->
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script lang="javascript" th:src="@{/js/fotos.js}"></script>
+</body>
+</html>

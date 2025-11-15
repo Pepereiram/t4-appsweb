@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Nuevo Comentario</title>
+</head>
+<body>
+    <h1>Nuevo Comentario</h1>
+    <form th:action="@{/comentario/guardar}" th:object="${Comentario}" method="post">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" th:field="*{nombre}" required="required" maxlength="80"/>
+
+        <label for="comentario">Comentario:</label>
+        <textarea id="comentario" th:field="*{comentario}" required="required" maxlength="200"></textarea>
+
+        <label for="fotoId">ID Foto:</label>
+        <input type="number" id="fotoId" th:field="*{fotoId}" required="required"/>
+
+        <button type="submit">Enviar</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Oasis Vegetal'">Oasis Vegetal</title>
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+    <div class="contenedor">
+        <div class="logo-titulo">
+            <img th:src="@{/img/logo.jpeg}" alt="Logo" class="logo">
+            <h1>Oasis Vegetal</h1>
+        </div>
+        <div class="columnas-botones">
+            <div class="botones-pedidos">
+                <div>
+                    <a th:href="@{/agregar-pedido}" class="button">Agregar Pedido</a>
+                </div>
+                <div>
+                    <a th:href="@{/ver-pedidos}" class="button">Ver Pedidos</a>
+                </div>
+                <div>
+                    <!-- BORRAR -->
+                    <a th:href="@{/subir-foto}" class="button">Subir Foto</a>
+                </div>
+                
+            </div>
+            <div class="botones-productos">
+                <div>
+                    <a th:href="@{/agregar-producto}" class="button">Agregar Producto</a>
+                </div>
+                <div>
+                    <a th:href="@{/ver-productos}" class="button">Ver Productos</a>
+                </div>
+                <div>
+                    <a th:href="@{/fotos}" class="button">Ver Fotos</a>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <script lang="javascript" th:src="@{/js/index.js}"></script>
+</body>
+</html>

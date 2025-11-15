@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ver Foto</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/ver-foto.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/base.css}" />
+</head>
+<body>
+    <div th:replace="~{fragments/banner :: banner}"></div>
+    <div id="title" class="title-container">
+        <h1>Foto y sus comentarios</span></h1>
+    </div>
+
+    <div class="imagen">
+        <img th:src="@{/uploads/big/{filename}.jpg(filename=${foto.nombreArchivo})}" alt="Foto Mediana" class="foto"/>
+    </div>
+    
+    <div><h2>Comentarios</h2></div>
+    <div class="comentarios">
+        <div th:if="${not #lists.isEmpty(comentarios)}">
+            <div th:each="comentario : ${comentarios}">
+                <p><strong th:text="${comentario.nombre}"></strong>: <span th:text="${comentario.comentario}"></span></p>
+                <p><small th:text="${comentario.fecha}"></small></p>
+            </div>
+        </div>
+        <div th:if="${#lists.isEmpty(comentarios)}">
+            <p>No hay comentarios.</p>
+        </div>
+    
+        <h3>Agregar un comentario</h3>
+        <form th:action="@{/uploads/medium/{nombreArchivo}/comentarios(nombreArchivo=${foto.nombreArchivo})}" method="post">
+            <input type="text" name="nombre" placeholder="Tu nombre" required/>
+            <textarea name="comentario" placeholder="Tu comentario" required></textarea>
+            <input type="hidden" name="fecha" th:value="${#dates.format(new java.util.Date(), 'yyyy-MM-dd''T''HH:mm:ss')}" />
+            <input type="hidden" name="idFoto" th:value="${foto.id}" />
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8" />
+    <title>Agregar producto</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/agregar-producto.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/base.css}" />
+</head>
+<body>
+    <div th:replace="fragments/banner :: banner"></div>
+    <div id="bg" class="bg" onclick="closePopup()"></div>
+    <div id="popup" class="popup">
+        <p>¿Confirma el registro de este pedido?</p>
+        <button onclick="confirmProduct()">Sí, confirmo</button>
+        <button onclick="closePopup()">No, volver al formulario</button>
+    </div>
+    <div class="container">
+        <div id="title">
+            <h1>Agregue un producto</h1>
+            <p id="bajada">(*) Campos obligatorios</p>
+        </div>
+        <form id="product-form" class="form" method="POST" enctype="multipart/form-data">
+            <div id="product-selection" class="product-select">
+                <div class="checkbox-header">
+                    <label>Tipo de vegetal(s)<span class="required"> (*) </span><span class="producto-info">Seleccione uno</span></label>
+                </div>
+                <div id="checkbox-container">
+                    <div id="checkbox-div-1">
+                        <input type="checkbox" id="fruta" name="product" value="fruta">
+                        <label for="fruta">Frutas</label><br>
+                    </div>
+                    <div id="checkbox-div-2">
+                        <input type="checkbox" id="verdura" name="product" value="verdura">
+                        <label for="verdura">Verduras</label><br>
+                    </div>
+                </div>
+                <div id="type-error" class="error-message"></div>
+                <div id="dropdowns">
+                    <select id="dropdown-product-1" name="producto[]" style="display:none;"></select>
+                </div>
+                <button type="button" id="add-product">Producto Adicional</button>
+                <div id="product-error" class="error-message"></div>
+            </div>
+            <div>
+                <label for="description">Descripción (Max 200 caracteres):</label><br>
+                <textarea id="description" name="description" rows="4" cols="50" maxlength="200"></textarea>
+                <div id="description-error" class="error-message"></div>
+            </div>
+            
+            <div id="image-container">
+                <div>
+                    <label>Subir imagen<span class="required"> (*):</span></label><br>
+                    <input type="file" id="picture-1" name="picture-1" accept="image/*">
+                </div>
+            </div>
+            <button type="button" id="add-picture">Imagen Adicional</button>
+            <div id="image-error" class="error-message"></div>
+            <div id="region-comuna-container">
+                <label for="region-select">Selecciona una región<span class="required"> (*)</span>:</label>
+                <select id="region-select" name="region" onchange="cargarComunas()">
+                    <option value="">Selecciona una región</option></select>
+                    <div id="region-error" class="error-message"></div>
+                <br><br>
+
+                <label for="comuna-select">Selecciona una comuna<span class="required"> (*)</span>:</label>
+                <select id="comuna-select" name="comuna">
+                    <option value="">Selecciona una comuna</option>
+                </select>
+                <div id="comuna-error" class="error-message"></div>
+                <br><br>
+            </div>
+            <div id="producer-data">
+                <label>Nombre productor<span class="required"> (*)</span>:</label>
+                <input type="text" id="name" name="nombre-productor" minlength="3" maxlength="80" placeholder="Nombre Apellido" required>
+                <div id="name-error" class="error-message"></div><br><br>
+
+                <label>Email productor<span class="required"> (*)</span>:</label>
+                <input type="email" id="email" name="email-productor" minlength="3" maxlength="80" placeholder="ejemplo@ejemplo.com" required>
+                <div id="email-error" class="error-message"></div><br><br>
+
+                <label>Celular:</label>
+                <input type="tel" id="phone" name="celular-productor" maxlength="15" pattern="\+569\s\d{4}\s\d{4}" placeholder="+569 1234 1234">
+                <div id="phone-error" class="error-message"></div><br><br>
+
+            </div>
+            <button type="button" id="validar">Agregar Producto</button>
+        </form>
+    </div>
+<script lang="javascript">
+    function confirmProduct() {
+        // Nuevo texto
+        document.querySelector("#popup p").innerText = "Producto agregado. ¡Muchas Gracias!";
+        document.querySelector("#popup button:nth-child(2)").style.display = "none";
+        document.querySelector("#popup button:nth-child(3)").style.display = "none";
+
+        // Nuevo botón
+        var newButton = document.createElement("button");
+        newButton.innerText = "Volver al Inicio";
+        newButton.onclick = function() {
+            window.location.href = /*[[@{/}]]*/ '/';
+        };
+        document.querySelector("#popup").appendChild(newButton);
+
+        // Enviar formulario
+        var form = document.querySelector("#product-form");
+        if (form) {
+            form.submit();
+        } else {
+            console.error("Formulario no encontrado");
+        }
+        document.querySelector("#product-form").submit();
+    }
+</script>
+<script lang="javascript" th:src="@{/js/agregar-producto.js}"></script>
+<script lang="javascript" th:src="@{/js/region-comuna-select.js}"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/subir-foto.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/base.css}" />
+    <title>Subir Foto</title>
+</head>
+<body>
+    <div th:replace="~{fragments/banner :: banner}"></div>
+    <div class="page-container">
+        <div id="title" class="title-container">
+            <h1>Subir Foto</h1>
+        </div>
+        <div class="container">
+            <form th:action="@{/subir-foto}" method="post" enctype="multipart/form-data">
+                <label for="file">Selecciona una foto:</label>
+                <input type="file" id="file" name="file" accept="image/*" required>
+                <button type="submit">Subir</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

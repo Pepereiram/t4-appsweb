@@ -1,0 +1,73 @@
+.centrar {
+    padding-top: 150px;
+}
+
+.logo-titulo {
+    text-align: center;
+    -webkit-text-stroke: 1px black;
+    color: #fff8fe;
+    font-family: 'Roboto';
+}
+
+.logo-titulo img.logo {
+    display: block;
+    margin: auto;
+    width: 200px;
+    height: auto;
+    opacity: 0.8;
+}
+
+.logo-titulo h1 {
+    margin-top: 10px;
+}
+
+.contenedor {
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.808);
+    border-radius: 40px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.button {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    text-align: center;
+    color: #000000;
+    font-weight: bold;
+    background-color: #6ac46d;
+    border: none;
+    border-radius: 5px;
+}
+
+.button:hover {background-color: #3e8e41}
+
+.button:active {
+    background-color: #3e8e41;
+    box-shadow: 0 5px #666;
+    transform: translateY(4px);
+}
+
+
+.columnas-botones {
+    display: flex;
+    justify-content: space-around;
+}
+
+.botones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.botones-pedidos div {
+    margin-bottom: 10px;
+}
+
+.botones-productos div {
+    margin-bottom: 10px;
+}
